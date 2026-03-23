@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dr. Priyanka Soni | AI & Future Skills Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg0:#03071a;--bg1:#050d2a;--bg2:#071038;--bg3:#0a1848;
+  --blue-mid:#0d2060;--blue-glow:#1a3a9e;
+  --cyan:#00d4ff;--cyan-dim:#0099cc;--cyan-deep:#004466;
+  --gold:#f0c060;--gold-glow:#ffd700;--gold-dim:#b8902a;
+  --white:#ffffff;--cream:#e8f4ff;
+  --text:#c8deff;--text-dim:#6888bb;--text-muted:#3a5080;
+  --font-d:'Playfair Display',serif;
+  --font-b:'Outfit',sans-serif;
+  --font-m:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  background:var(--bg1);
+  color:var(--text);
+  font-family:var(--font-b);
+  font-size:16px;line-height:1.7;
+  overflow-x:hidden;cursor:none;
+}
+::selection{background:rgba(0,212,255,0.3);color:#fff}
+
+/* ── CURSOR ── */
+/* ── CUSTOM CURSOR — bright, always visible ── */
+#cur{
+  position:fixed;width:14px;height:14px;border-radius:50%;
+  background:#ffffff;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 0 2px rgba(0,212,255,0.9),
+             0 0 10px rgba(0,212,255,0.8),
+             0 0 22px rgba(0,212,255,0.4);
+  transition:width .2s,height .2s,background .2s;
+  will-change:transform;
+}
+#cur-r{
+  position:fixed;width:38px;height:38px;border-radius:50%;
+  border:2px solid rgba(0,212,255,0.85);
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 12px rgba(0,212,255,0.35);
+  transition:width .35s var(--ease),height .35s var(--ease),border-color .25s;
+  will-change:transform;
+}
+body.hov #cur{
+  width:10px;height:10px;
+  background:var(--cyan);
+  box-shadow:0 0 0 2px #fff,0 0 14px var(--cyan),0 0 28px rgba(0,212,255,0.5);
+}
+body.hov #cur-r{
+  width:54px;height:54px;
+  border-color:#ffffff;
+  box-shadow:0 0 18px rgba(0,212,255,0.4),0 0 6px rgba(255,255,255,0.2);
+}
+
+/* ── CANVASES (stacked) ── */
+#c-neural{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── GLOSSY BACKGROUND LAYERS ── */
+.bg-gloss{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 120% 80% at 20% 10%, rgba(10,28,120,0.6) 0%,transparent 55%),
+    radial-gradient(ellipse 80% 60% at 80% 80%, rgba(5,15,60,0.8) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(8,20,80,0.4) 0%,transparent 70%),
+    linear-gradient(160deg,#03091f 0%,#060f35 30%,#040c28 60%,#030820 100%);
+}
+
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 4rem;
+  transition:all 0.5s;border-bottom:1px solid transparent;
+}
+nav.on{
+  background:rgba(3,7,26,0.85);backdrop-filter:blur(20px);
+  padding:1rem 4rem;border-bottom-color:rgba(0,212,255,0.12);
+}
+.nlogo{font-family:var(--font-d);font-size:1.15rem;font-weight:600;
+  color:var(--cyan);letter-spacing:0.03em;text-decoration:none;
+  text-shadow:0 0 20px rgba(0,212,255,0.4);}
+.nlinks{display:flex;gap:2.5rem;list-style:none}
+.nlinks a{font-size:0.8rem;font-weight:400;color:var(--text-dim);
+  letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;
+  position:relative;transition:color .3s;}
+.nlinks a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;
+  height:1px;background:var(--cyan);transform:scaleX(0);transform-origin:right;
+  transition:transform .4s var(--ease);}
+.nlinks a:hover{color:var(--cyan)}
+.nlinks a:hover::after{transform:scaleX(1);transform-origin:left}
+.ncta{border:1px solid rgba(0,212,255,0.4);color:var(--cyan);
+  padding:.55rem 1.5rem;font-size:0.78rem;letter-spacing:0.1em;
+  text-transform:uppercase;text-decoration:none;
+  transition:all .3s;cursor:none;position:relative;overflow:hidden;}
+.ncta::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(0,212,255,0.15),transparent);
+  transform:translateX(-100%);transition:transform .5s;}
+.ncta:hover{border-color:var(--cyan);color:#fff;
+  box-shadow:0 0 20px rgba(0,212,255,0.25),0 0 40px rgba(0,212,255,0.1);}
+.ncta:hover::before{transform:translateX(100%)}
+
+/* ── PAGE WRAPPER ── */
+.page{position:relative;z-index:10}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:8rem 4rem 5rem;position:relative;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.025) 1px,transparent 1px);
+  background-size:50px 50px;
+  mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,#000 0%,transparent 100%);
+}
+.hero-inner{
+  max-width:1280px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 400px;gap:5rem;align-items:center;
+}
+.htag{
+  font-family:var(--font-m);font-size:0.7rem;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--cyan);
+  display:flex;align-items:center;gap:.8rem;margin-bottom:1.8rem;
+  opacity:0;animation:fup .8s .2s var(--ease) forwards;
+}
+.htag::before{content:'';width:28px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.htag-dot{width:5px;height:5px;border-radius:50%;background:var(--cyan);
+  animation:pulse-dot 2s ease-in-out infinite;
+  box-shadow:0 0 8px var(--cyan);}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.7)}}
+.hname{
+  font-family:var(--font-d);font-size:clamp(3.2rem,5.5vw,5.8rem);
+  font-weight:400;line-height:1.06;color:var(--cyan);letter-spacing:-0.01em;
+  margin-bottom:0.3rem;
+  opacity:0;animation:fup .9s .35s var(--ease) forwards;
+  text-shadow:0 0 30px rgba(0,212,255,0.4),0 0 60px rgba(0,212,255,0.2);
+}
+.hname em{font-style:italic;}
+.htitle{
+  font-family:var(--font-d);font-size:clamp(1.2rem,2vw,1.9rem);
+  font-weight:400;font-style:italic;color:var(--gold);
+  letter-spacing:0.02em;margin-bottom:2rem;
+  opacity:0;animation:fup .9s .5s var(--ease) forwards;
+  text-shadow:0 0 20px rgba(240,192,96,0.3);
+}
+.hdesc{
+  font-size:1rem;font-weight:300;color:var(--text-dim);
+  line-height:1.9;max-width:540px;margin-bottom:2.8rem;
+  opacity:0;animation:fup .9s .65s var(--ease) forwards;
+}
+.hdesc strong{color:var(--text);font-weight:500}
+.hbtns{
+  display:flex;gap:1rem;align-items:center;
+  opacity:0;animation:fup .9s .8s var(--ease) forwards;
+}
+.bprimary{
+  background:linear-gradient(135deg,rgba(0,180,220,0.9),rgba(0,100,180,0.9));
+  color:#fff;padding:.85rem 2.2rem;font-size:0.84rem;font-weight:500;
+  letter-spacing:.07em;text-transform:uppercase;text-decoration:none;
+  position:relative;overflow:hidden;transition:all .3s;cursor:none;
+  box-shadow:0 4px 20px rgba(0,212,255,0.3),0 0 40px rgba(0,212,255,0.1);
+}
+.bprimary::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);
+  opacity:0;transition:opacity .3s;}
+.bprimary:hover{transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(0,212,255,0.4),0 0 60px rgba(0,212,255,0.15);}
+.bprimary:hover::before{opacity:1}
+.bghost{border:1px solid rgba(0,212,255,0.3);color:var(--cyan);
+  padding:.85rem 2.2rem;font-size:0.84rem;letter-spacing:.07em;
+  text-transform:uppercase;text-decoration:none;
+  transition:all .3s;cursor:none;backdrop-filter:blur(4px);}
+.bghost:hover{border-color:var(--cyan);background:rgba(0,212,255,0.08);
+  box-shadow:0 0 20px rgba(0,212,255,0.2);color:#fff;}
+.hstats{
+  display:flex;gap:2.5rem;margin-top:3.5rem;
+  padding-top:2.5rem;border-top:1px solid rgba(0,212,255,0.1);
+  opacity:0;animation:fup .9s .95s var(--ease) forwards;
+}
+.snum{font-family:var(--font-d);font-size:2.8rem;font-weight:600;
+  color:var(--cyan);line-height:1;text-shadow:0 0 20px rgba(0,212,255,0.4);}
+.slabel{font-size:0.75rem;color:var(--text-muted);letter-spacing:.09em;text-transform:uppercase;margin-top:.3rem}
+
+/* ── HERO CARD ── */
+.hcard{
+  position:relative;
+  opacity:0;animation:fscale 1.1s .6s var(--ease) forwards;
+}
+.hcard-frame{
+  position:relative;width:100%;aspect-ratio:.78;
+  background:linear-gradient(135deg,var(--bg2) 0%,var(--blue-mid) 100%);
+  overflow:hidden;
+  border:1px solid rgba(0,212,255,0.15);
+  box-shadow:0 0 60px rgba(0,212,255,0.12),0 20px 60px rgba(0,0,0,0.6);
+}
+.hcard-frame::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(3,7,26,0.95) 100%);z-index:2;}
+#c-avatar{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hcard-badge{
+  position:absolute;bottom:1.8rem;left:1.8rem;z-index:3;
+  background:rgba(3,7,26,0.8);border:1px solid rgba(0,212,255,0.25);
+  backdrop-filter:blur(16px);padding:.9rem 1.3rem;
+  box-shadow:0 4px 20px rgba(0,0,0,0.4),0 0 20px rgba(0,212,255,0.1);
+}
+.hcb-tag{font-family:var(--font-m);font-size:0.62rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:.2rem}
+.hcb-text{font-family:var(--font-d);font-size:1rem;color:var(--cream);font-weight:400}
+.hcard-deco{position:absolute;top:-15px;right:-15px;width:100px;height:100px;
+  border:1px solid rgba(0,212,255,0.2);animation:spin 20s linear infinite;}
+.hcard-deco::before{content:'';position:absolute;inset:12px;
+  border:1px solid rgba(0,212,255,0.1);transform:rotate(45deg)}
+.hcard-corner{position:absolute;width:20px;height:20px;
+  border-color:var(--cyan);border-style:solid;opacity:0.6;}
+.hcard-corner.tl{top:0;left:0;border-width:1px 0 0 1px}
+.hcard-corner.tr{top:0;right:0;border-width:1px 1px 0 0}
+.hcard-corner.bl{bottom:0;left:0;border-width:0 0 1px 1px}
+.hcard-corner.br{bottom:0;right:0;border-width:0 1px 1px 0}
+
+/* ── SECTIONS ── */
+section{position:relative;padding:7rem 4rem;z-index:10}
+.si{max-width:1280px;margin:0 auto}
+.stag{font-family:var(--font-m);font-size:0.68rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--cyan);
+  display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem;}
+.stag::before{content:'';width:20px;height:1px;background:var(--cyan);
+  box-shadow:0 0 8px var(--cyan);}
+.stitle{font-family:var(--font-d);font-size:clamp(2.2rem,3.8vw,3.4rem);
+  font-weight:400;color:var(--cream);line-height:1.12;letter-spacing:-.01em;margin-bottom:1.4rem;}
+.stitle em{font-style:italic;color:var(--cyan);
+  text-shadow:0 0 20px rgba(0,212,255,0.3);}
+.ssub{font-size:1rem;color:var(--text-dim);line-height:1.8;max-width:600px;margin-bottom:3.5rem}
+.div{width:50px;height:2px;
+  background:linear-gradient(90deg,var(--cyan),transparent);
+  box-shadow:0 0 8px rgba(0,212,255,0.4);margin:1.5rem 0 3rem}
+
+/* ── GLOSSY CARDS mixin ── */
+.gc{
+  background:linear-gradient(135deg,rgba(10,24,80,0.6) 0%,rgba(5,12,50,0.8) 100%);
+  border:1px solid rgba(0,212,255,0.12);
+  backdrop-filter:blur(12px);
+  position:relative;overflow:hidden;
+}
+.gc::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,212,255,0.04) 0%,transparent 50%);
+  opacity:0;transition:opacity .4s;}
+.gc:hover::before{opacity:1}
+.gc::after{content:'';position:absolute;top:0;left:-100%;
+  width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(0,212,255,0.05),transparent);
+  transition:left .6s var(--ease);}
+.gc:hover::after{left:120%}
+
+/* ── IMPACT STRIP ── */
+#impact{
+  padding:5rem 4rem;
+  background:linear-gradient(135deg,rgba(5,15,60,0.9) 0%,rgba(3,9,35,0.95) 100%);
+  border-top:1px solid rgba(0,212,255,0.08);
+  border-bottom:1px solid rgba(0,212,255,0.08);
+  position:relative;z-index:10;
+}
+#impact::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 100% 200% at 50% 50%,rgba(0,60,120,0.3) 0%,transparent 70%)}
+.imp-g{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:1280px;margin:0 auto;position:relative}
+.imp-i{text-align:center;padding:1.5rem;position:relative}
+.imp-i::after{content:'';position:absolute;right:0;top:20%;bottom:20%;
+  width:1px;background:linear-gradient(transparent,rgba(0,212,255,0.2),transparent)}
+.imp-i:last-child::after{display:none}
+.imp-n{font-family:var(--font-d);font-size:3.5rem;font-weight:600;
+  color:var(--cyan);line-height:1;margin-bottom:.4rem;
+  text-shadow:0 0 20px rgba(0,212,255,0.5),0 0 40px rgba(0,212,255,0.2);}
+.imp-l{font-size:0.76rem;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase}
+
+/* ── ABOUT ── */
+#about{background:transparent}
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.ab-p{font-size:1rem;color:var(--text-dim);line-height:1.9;margin-bottom:1.4rem}
+.ab-p strong{color:var(--text);font-weight:500}
+.hl-cards{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.hl-card{
+  display:flex;align-items:flex-start;gap:1rem;padding:1.3rem 1.5rem;
+  transition:border-color .3s,transform .3s;cursor:none;
+}
+.hl-card:hover{border-color:rgba(0,212,255,0.35)!important;transform:translateX(4px)}
+.hl-ic{font-size:1.4rem;flex-shrink:0}
+.hl-h{font-size:.88rem;font-weight:500;color:var(--cream);margin-bottom:.2rem}
+.hl-t{font-size:.82rem;color:var(--text-muted);line-height:1.5;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+.pill{font-family:var(--font-m);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.35rem .9rem;border:1px solid rgba(0,212,255,0.15);color:var(--text-dim);
+  transition:all .3s;cursor:none;}
+.pill:hover{border-color:var(--cyan);color:var(--cyan);
+  background:rgba(0,212,255,0.06);box-shadow:0 0 12px rgba(0,212,255,0.1);}
+/* timeline CSS removed */
+
+/* ── PROGRAMS ── */
+#programs{background:transparent}
+.prog-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:2.5rem;
+  background:rgba(0,212,255,0.06);}
+.prog-c{
+  padding:2.8rem 2.2rem;cursor:none;
+  transition:transform .4s var(--ease);
+  background:linear-gradient(135deg,rgba(5,15,60,0.7) 0%,rgba(3,9,35,0.85) 100%);
+  border:1px solid rgba(0,212,255,0.1);
+  position:relative;overflow:hidden;
+}
+.prog-c::before{content:'';position:absolute;inset:0;opacity:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,212,255,0.08) 0%,transparent 70%);
+  transition:opacity .4s;}
+.prog-c:hover{transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 40px rgba(0,212,255,0.08);
+  border-color:rgba(0,212,255,0.3);}
+.prog-c:hover::before{opacity:1}
+.prog-n{font-family:var(--font-d);font-size:4.5rem;font-weight:600;
+  color:var(--cyan);opacity:.06;line-height:1;margin-bottom:.3rem;transition:opacity .3s;}
+.prog-c:hover .prog-n{opacity:.12}
+.prog-em{font-size:2.2rem;margin-bottom:1rem}
+.prog-aud{font-family:var(--font-m);font-size:.62rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--cyan-dim);margin-bottom:.7rem;opacity:.8}
+.prog-t{font-family:var(--font-d);font-size:1.55rem;font-weight:400;
+  color:var(--cream);line-height:1.2;margin-bottom:.8rem;}
+.prog-d{font-size:.86rem;color:var(--text-dim);line-height:1.7;margin-bottom:1.5rem}
+.prog-ls{display:flex;flex-direction:column;gap:.45rem}
+.prog-l{font-size:.77rem;color:var(--text-dim);display:flex;align-items:flex-start;gap:.6rem}
+.prog-l::before{content:'›';color:var(--cyan);font-size:.9rem;flex-shrink:0;opacity:.8;margin-top:1px}
+
+/* ── TOPICS ── */
+#topics{background:transparent}
+.top-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:rgba(0,212,255,0.07);margin-top:2.5rem}
+.top-c{
+  padding:1.8rem;cursor:none;transition:background .3s;
+  background:rgba(4,11,40,0.8);position:relative;overflow:hidden;
+}
+.top-c::after{content:'';position:absolute;bottom:0;left:0;right:0;
+  height:2px;background:linear-gradient(90deg,var(--cyan),var(--gold),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);}
+.top-c:hover{background:rgba(0,212,255,0.06)}
+.top-c:hover::after{transform:scaleX(1)}
+.top-em{font-size:1.7rem;margin-bottom:.6rem;display:block}
+.top-n{font-size:.88rem;font-weight:500;color:var(--cream);margin-bottom:.3rem}
+.top-d{font-size:.76rem;color:var(--text-muted);line-height:1.5}
+
+/* ── AUDIENCE ── */
+#audience{background:transparent}
+.aud-sp{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2.5rem}
+.aud-p{
+  padding:3.5rem 3rem;position:relative;overflow:hidden;cursor:none;
+  transition:transform .4s var(--ease);
+  background:linear-gradient(135deg,rgba(8,20,70,0.7) 0%,rgba(4,12,45,0.85) 100%);
+  border:1px solid rgba(0,212,255,0.1);
+}
+.aud-p:hover{transform:translateY(-4px);border-color:rgba(0,212,255,0.3);
+  box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 30px rgba(0,212,255,0.08);}
+.aud-p::before{content:'';position:absolute;top:-80px;right:-80px;
+  width:250px;height:250px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,180,255,0.06) 0%,transparent 70%);
+  pointer-events:none;}
+.aud-lbl{font-family:var(--font-m);font-size:.63rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:1rem;opacity:.9}
+.aud-t{font-family:var(--font-d);font-size:1.9rem;font-weight:400;
+  color:var(--cream);line-height:1.2;margin-bottom:1.1rem}
+.aud-desc{font-size:.88rem;color:var(--text-dim);line-height:1.7;margin-bottom:1.5rem}
+.aud-ls{display:flex;flex-direction:column;gap:.65rem}
+.aud-i{display:flex;align-items:center;gap:.8rem;font-size:.86rem;color:var(--text-dim)}
+.aud-i::before{content:'';width:5px;height:5px;border-radius:50%;
+  background:var(--cyan);flex-shrink:0;box-shadow:0 0 6px var(--cyan);}
+
+/* ── MATERIALS ── */
+#materials{background:transparent}
+.mat-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.mat-c{
+  padding:2.2rem;cursor:none;
+  transition:all .35s var(--ease);
+  background:linear-gradient(135deg,rgba(8,18,65,0.7) 0%,rgba(4,10,40,0.85) 100%);
+  border:1px solid rgba(0,212,255,0.1);
+  position:relative;overflow:hidden;
+}
+.mat-c:hover{transform:translateY(-5px);border-color:rgba(0,212,255,0.35);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 40px rgba(0,212,255,0.1);}
+.mat-c::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,212,255,0.04) 0%,transparent 60%);
+  opacity:0;transition:opacity .4s;}
+.mat-c:hover::before{opacity:1}
+.mat-tp{font-family:var(--font-m);font-size:.6rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--cyan-dim);margin-bottom:.7rem}
+.mat-t{font-family:var(--font-d);font-size:1.22rem;color:var(--cream);
+  line-height:1.3;margin-bottom:.6rem}
+.mat-d{font-size:.82rem;color:var(--text-dim);line-height:1.6;margin-bottom:1.3rem}
+.mat-tag{display:inline-block;font-size:.68rem;padding:.22rem .75rem;
+  border:1px solid rgba(0,212,255,0.15);color:var(--text-muted);letter-spacing:.07em}
+.mat-arr{position:absolute;bottom:1.8rem;right:1.8rem;color:var(--cyan);
+  font-size:1.1rem;opacity:.5;transition:all .3s;}
+.mat-c:hover .mat-arr{opacity:1;transform:translate(3px,-3px)}
+
+/* ── PHILOSOPHY ── */
+#philosophy{
+  background:linear-gradient(135deg,rgba(5,12,50,0.9) 0%,rgba(3,8,30,0.95) 100%);
+  border-top:1px solid rgba(0,212,255,0.08);
+  border-bottom:1px solid rgba(0,212,255,0.08);
+  padding:6rem 4rem;position:relative;z-index:10;overflow:hidden;
+}
+#philosophy::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(0,60,160,0.2) 0%,transparent 70%)}
+.phil-i{max-width:820px;margin:0 auto;text-align:center;position:relative}
+.phil-q{font-family:var(--font-d);font-size:clamp(1.6rem,3vw,2.5rem);
+  font-weight:400;line-height:1.45;color:var(--cream);margin-bottom:2rem;position:relative;}
+.phil-q::before{content:'\201C';font-size:9rem;color:var(--cyan);opacity:.08;
+  position:absolute;top:-3rem;left:-3rem;line-height:1;font-family:var(--font-d);}
+.phil-q em{color:var(--cyan);font-style:italic;
+  text-shadow:0 0 20px rgba(0,212,255,0.3);}
+.phil-a{font-family:var(--font-m);font-size:.7rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--text-muted)}
+
+/* ── CONTACT ── */
+#contact{background:transparent}
+.con-g{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.con-info{display:flex;flex-direction:column;gap:1.2rem}
+.con-d{display:flex;align-items:flex-start;gap:1rem;padding:1.3rem 1.5rem;
+  transition:border-color .3s;cursor:none;}
+.con-d:hover{border-color:rgba(0,212,255,0.3)!important}
+.con-d-ic{font-size:1.3rem;flex-shrink:0}
+.con-d h4{font-size:.75rem;font-weight:500;color:var(--cyan);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem}
+.con-d p{font-size:.86rem;color:var(--text-dim)}
+.soc-r{display:flex;gap:.7rem;margin-top:1.2rem}
+.soc-b{border:1px solid rgba(0,212,255,0.18);color:var(--text-dim);
+  padding:.55rem 1rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  text-decoration:none;font-family:var(--font-m);
+  transition:all .3s;cursor:none;}
+.soc-b:hover{border-color:var(--cyan);color:var(--cyan);
+  box-shadow:0 0 14px rgba(0,212,255,0.15);}
+.con-form{display:flex;flex-direction:column;gap:1rem}
+.fg{display:flex;flex-direction:column;gap:.45rem}
+.fl{font-family:var(--font-m);font-size:.62rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--cyan-dim)}
+.fi{background:rgba(5,15,60,0.6);border:1px solid rgba(0,212,255,0.12);
+  color:var(--cream);padding:.8rem 1rem;
+  font-family:var(--font-b);font-size:.88rem;
+  transition:border-color .3s,background .3s;outline:none;
+  backdrop-filter:blur(8px);}
+.fi:focus{border-color:rgba(0,212,255,0.4);background:rgba(0,212,255,0.04);
+  box-shadow:0 0 20px rgba(0,212,255,0.08);}
+.fi::placeholder{color:var(--text-muted);font-size:.82rem}
+textarea.fi{min-height:120px;resize:vertical}
+select.fi{-webkit-appearance:none;appearance:none;cursor:none;}
+select.fi option{background:var(--bg2);color:var(--cream)}
+
+/* ── FOOTER ── */
+footer{
+  background:rgba(3,7,20,0.95);
+  border-top:1px solid rgba(0,212,255,0.08);
+  padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;
+  position:relative;z-index:10;
+}
+.fc{font-size:.76rem;color:var(--text-muted)}
+.flogo{font-family:var(--font-d);font-size:.95rem;color:var(--cyan-dim);letter-spacing:.04em;
+  text-shadow:0 0 12px rgba(0,212,255,0.2);}
+
+/* ── REVEAL ── */
+.rev{opacity:0;transform:translateY(28px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease);}
+.rev.in{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}
+.rd4{transition-delay:.4s}.rd5{transition-delay:.5s}
+
+/* ── KEYFRAMES ── */
+@keyframes fup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fscale{from{opacity:0;transform:scale(0.93) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ── MOBILE ── */
+/* ── TABLET ── */
+@media(max-width:1024px){
+  nav{padding:1.2rem 2rem}
+  nav.on{padding:.9rem 2rem}
+  .nlinks{display:none}
+  .ncta{display:none}
+  /* hamburger shows */
+  .ham{display:flex}
+  #hero{padding:6rem 2rem 3rem}
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem}
+  .hcard{max-width:320px;margin:0 auto}
+  .hname{white-space:normal;font-size:clamp(2.6rem,7vw,4.5rem)}
+  section{padding:5rem 2rem}
+  .ab-intro,.ab-bottom,.con-g{grid-template-columns:1fr;gap:2rem}
+  .prog-g{grid-template-columns:1fr}
+  .top-g{grid-template-columns:repeat(2,1fr)}
+  .aud-sp{grid-template-columns:1fr}
+  .imp-g{grid-template-columns:repeat(2,1fr)}
+  .mat-g{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:1rem;text-align:center}
+  #cur,#cur-r{display:none}
+  body{cursor:default}
+}
+/* ── MOBILE ── */
+@media(max-width:600px){
+  nav{padding:1rem 1.2rem}
+  nav.on{padding:.8rem 1.2rem}
+  .nlogo{font-size:1rem}
+  #hero{padding:5.5rem 1.2rem 2.5rem}
+  .hname{font-size:clamp(2rem,9vw,3.2rem);white-space:normal}
+  .htitle{font-size:1.1rem}
+  .hdesc{font-size:.92rem}
+  .hbtns{flex-direction:column;gap:.7rem}
+  .bprimary,.bghost{width:100%;text-align:center;padding:.8rem 1.5rem}
+  .hstats{gap:1.2rem;flex-wrap:wrap}
+  .hstats>div{min-width:80px}
+  .snum{font-size:2.2rem}
+  .hcard{max-width:280px}
+  section{padding:3.5rem 1.2rem}
+  .stitle{font-size:clamp(1.8rem,7vw,2.5rem)}
+  .ab-intro,.ab-bottom{grid-template-columns:1fr;gap:2rem}
+  .hl-cards{grid-template-columns:1fr;gap:1rem}
+  .ab-stats{grid-template-columns:repeat(2,1fr)}
+  .cert-row{grid-template-columns:1fr}
+  .prog-g{grid-template-columns:1fr;gap:0}
+  .top-g{grid-template-columns:repeat(2,1fr)}
+  .aud-sp{grid-template-columns:1fr;gap:1px}
+  .imp-g{grid-template-columns:repeat(2,1fr);gap:1rem}
+  .imp-n{font-size:2.5rem}
+  .mat-g{grid-template-columns:1fr}
+  .con-g{grid-template-columns:1fr;gap:2.5rem}
+  footer{flex-direction:column;gap:.7rem;text-align:center;padding:1.5rem 1.2rem}
+  .fc{font-size:.68rem}
+  /* mobile menu overlay */
+  .mob-menu{display:flex}
+  #cur,#cur-r{display:none}
+  body{cursor:default}
+  .pills{gap:.4rem}
+  .pill{font-size:.58rem;padding:.28rem .65rem}
+  .hcard-frame{aspect-ratio:.85}
+  .prog-c{padding:2rem 1.5rem}
+  .aud-p{padding:2.5rem 1.5rem}
+}
+@media(max-width:380px){
+  .hname{font-size:1.9rem}
+  .top-g{grid-template-columns:1fr}
+  .imp-g{grid-template-columns:1fr}
+}
+
+/* ── HAMBURGER ── */
+.ham{
+  display:none;flex-direction:column;justify-content:space-between;
+  width:24px;height:18px;background:none;border:none;cursor:pointer;padding:0;
+}
+.ham span{display:block;height:1.5px;background:var(--cyan);border-radius:2px;
+  transition:all .3s;}
+/* ── MOBILE MENU OVERLAY ── */
+.mob-menu{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(3,7,26,0.97);backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+}
+.mob-menu.open{display:flex}
+.mob-menu a{
+  font-family:var(--font-d);font-size:2rem;font-weight:400;
+  color:var(--cream);text-decoration:none;letter-spacing:.04em;
+  transition:color .25s;
+}
+.mob-menu a:hover{color:var(--cyan)}
+.mob-cta{
+  border:1px solid rgba(0,212,255,0.4)!important;
+  color:var(--cyan)!important;
+  padding:.6rem 2rem;font-family:var(--font-b)!important;
+  font-size:1rem!important;letter-spacing:.1em;text-transform:uppercase;
+}
+.mob-close{
+  position:absolute;top:1.5rem;right:1.8rem;
+  background:none;border:none;color:var(--text-dim);
+  font-size:1.5rem;cursor:pointer;transition:color .3s;
+}
+.mob-close:hover{color:var(--cyan)}
+
+/* ── IIT DELHI BADGE ── */
+.iit-badge{
+  display:inline-flex;align-items:center;gap:.65rem;
+  background:linear-gradient(135deg,rgba(180,140,0,0.12),rgba(120,80,0,0.08));
+  border:1px solid rgba(220,170,40,0.35);
+  padding:.5rem 1.1rem;margin-bottom:1.6rem;
+  position:relative;overflow:hidden;
+}
+.iit-badge::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(220,170,40,0.06),transparent);
+  animation:badge-shimmer 3s ease-in-out infinite;
+}
+@keyframes badge-shimmer{
+  0%,100%{transform:translateX(-100%)}50%{transform:translateX(100%)}
+}
+.iit-icon{font-size:1rem;flex-shrink:0}
+.iit-text{display:flex;flex-direction:column;gap:.05rem}
+.iit-label{font-family:var(--font-m);font-size:.58rem;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(220,170,40,0.7);}
+.iit-title{font-family:var(--font-b);font-size:.82rem;font-weight:500;
+  color:rgba(255,210,80,0.9);letter-spacing:.02em;}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-r"></div>
+<div class="bg-gloss"></div>
+
+<!-- THREE CANVAS LAYERS -->
+<canvas id="c-neural"></canvas>
+
+<div class="page">
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nlogo">Dr. Priyanka Soni</a>
+  <ul class="nlinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#topics">Expertise</a></li>
+    <li><a href="#audience">Audience</a></li>
+    <li><a href="#materials">Materials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://github.com/drpriyankasoni" target="_blank" rel="noopener" class="ncta ncta-gh" style="margin-right:.5rem;border-color:rgba(0,212,255,0.25)">GitHub</a><a href="#contact" class="ncta">Book a Session</a>
+  <button class="ham" id="ham" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<!-- Mobile menu overlay -->
+<div class="mob-menu" id="mob-menu">
+  <button class="mob-close" onclick="toggleMenu()" aria-label="Close">✕</button>
+  <a href="#about"     onclick="toggleMenu()">About</a>
+  <a href="#programs"  onclick="toggleMenu()">Programs</a>
+  <a href="#topics"    onclick="toggleMenu()">Expertise</a>
+  <a href="#audience"  onclick="toggleMenu()">Audience</a>
+  <a href="#materials" onclick="toggleMenu()">Materials</a>
+  <a href="#contact"   onclick="toggleMenu()">Contact</a>
+  <a href="#contact" class="mob-cta" onclick="toggleMenu()">Book a Session</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="htag">
+        <div class="htag-dot"></div>
+        <span id="typing-tag">AI Trainer · Corporate Educator · Future Skills Leader</span>
+      </div>
+      <h1 class="hname">Dr. Priyanka <em>Soni</em></h1>
+      <div class="htitle">Bridging Intelligence &amp; Leadership</div>
+      <div class="iit-badge">
+        <div class="iit-icon">🎓</div>
+        <div class="iit-text">
+          <span class="iit-label">Certified</span>
+          <span class="iit-title">CTO Certified — IIT Delhi</span>
+        </div>
+      </div>
+      <p class="hdesc">With <strong>14 years of blended expertise</strong> across academia and corporate leadership, I train both <strong>students and senior executives</strong> — helping them harness Artificial Intelligence, Agentic Systems, and Future Skills to transform their work and their organisations.</p>
+      <div class="hbtns">
+        <a href="#programs" class="bprimary">Explore Programs</a>
+        <a href="#contact" class="bghost">Get in Touch</a>
+      </div>
+      <div class="hstats">
+        <div><div class="snum" data-t="14">0</div><div class="slabel">Years Experience</div></div>
+        <div><div class="snum" data-t="2000">0</div><div class="slabel">Trained</div></div>
+        <div><div class="snum" data-t="9">0</div><div class="slabel">Programs</div></div>
+        <div><div class="snum" data-t="50">0</div><div class="slabel">Organisations</div></div>
+      </div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-corner tl"></div><div class="hcard-corner tr"></div>
+      <div class="hcard-corner bl"></div><div class="hcard-corner br"></div>
+      <div class="hcard-deco"></div>
+      <div class="hcard-frame">
+        <canvas id="c-avatar"></canvas>
+        <div class="hcard-badge">
+          <div class="hcb-tag">Specialisation</div>
+          <div class="hcb-text">AI · Agentic Systems · Future Skills</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<div id="impact">
+  <div class="imp-g">
+    <div class="imp-i rev"><div class="imp-n"><span class="cnt" data-t="14">0</span>+</div><div class="imp-l">Years of Excellence</div></div>
+    <div class="imp-i rev rd1"><div class="imp-n"><span class="cnt" data-t="2000">0</span>+</div><div class="imp-l">Learners Impacted</div></div>
+    <div class="imp-i rev rd2"><div class="imp-n"><span class="cnt" data-t="50">0</span>+</div><div class="imp-l">Organisations Served</div></div>
+    <div class="imp-i rev rd3"><div class="imp-n"><span class="cnt" data-t="9">0</span></div><div class="imp-l">Signature Programs</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="si">
+
+    <!-- ROW 1: Bio text — 2 columns -->
+    <div class="ab-intro rev">
+      <div>
+        <div class="stag">About Dr. Priyanka</div>
+        <h2 class="stitle">Where Academia Meets<br/><em>Enterprise Intelligence</em></h2>
+        <div class="div"></div>
+        <p class="ab-p">Dr. Priyanka Soni stands at the rare intersection of academic rigour and corporate reality — a space occupied by very few educators in India's rapidly evolving AI landscape. With a career spanning <strong>14 years across teaching and the corporate sector</strong>, she brings a perspective that is both theoretically grounded and practically tested.</p>
+        <p class="ab-p">Her mission is deceptively simple: <strong>make AI accessible and actionable</strong> for everyone — from students taking their first steps into the professional world, to senior executives steering organisations through digital transformation. She doesn't speak in code. She speaks in outcomes.</p>
+      </div>
+      <div class="rev rd2" style="padding-top:5.5rem">
+        <p class="ab-p">Today, Dr. Priyanka runs specialised training programmes covering <strong>LangChain, LangGraph, LangFlow, Agentic AI, Microsoft Copilot Studio, Vibe Coding, AI Ethics, and Executive AI Strategy</strong> — comprehensive materials developed from the ground up, combining cutting-edge technical depth with pedagogical excellence.</p>
+        <p class="ab-p">Every programme is designed to be <strong>immediately applicable</strong> — not theoretical abstraction, but tools and strategies participants can use from day one.</p>
+      </div>
+    </div>
+
+    <!-- ROW 2: 3 highlight cards — full width horizontal -->
+    <div class="hl-cards">
+      <div class="hl-card gc rev">
+        <div class="hl-ic">🎓</div>
+        <div>
+          <div class="hl-h">Academic Foundation</div>
+          <p class="hl-t">14 years of pedagogical expertise in curriculum design and adult learning. Former faculty at leading management and technology institutions across India.</p>
+        </div>
+      </div>
+      <div class="hl-card gc rev rd2">
+        <div class="hl-ic">🏢</div>
+        <div>
+          <div class="hl-h">Corporate Experience</div>
+          <p class="hl-t">Senior professional roles in technology, strategy and organisational development. Every training is grounded in real business challenges — not textbook scenarios.</p>
+        </div>
+      </div>
+      <div class="hl-card gc rev rd3">
+        <div class="hl-ic">🤖</div>
+        <div>
+          <div class="hl-h">AI Specialisation</div>
+          <p class="hl-t">Deep expertise in Generative AI, Agentic AI, LangChain, Microsoft Copilot Studio, no-code automation, and responsible AI governance.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 3: Stats — 4 boxes in one horizontal strip -->
+    <div class="ab-stats rev">
+      <div class="ab-stat">
+        <div class="ab-stat-n">14<sup>+</sup></div>
+        <div class="ab-stat-l">Years Experience</div>
+      </div>
+      <div class="ab-stat">
+        <div class="ab-stat-n">2K<sup>+</sup></div>
+        <div class="ab-stat-l">Professionals Trained</div>
+      </div>
+      <div class="ab-stat">
+        <div class="ab-stat-n">50<sup>+</sup></div>
+        <div class="ab-stat-l">Organisations Served</div>
+      </div>
+      <div class="ab-stat">
+        <div class="ab-stat-n">9</div>
+        <div class="ab-stat-l">Signature Programmes</div>
+      </div>
+    </div>
+
+    <!-- ROW 4: Expertise pills left + Certifications right -->
+    <div class="ab-bottom">
+      <div class="rev">
+        <div class="stag">Core Expertise</div>
+        <div class="pills" style="margin-top:.9rem">
+          <span class="pill">LangChain</span>
+          <span class="pill">LangGraph</span>
+          <span class="pill">LangFlow</span>
+          <span class="pill">Agentic AI</span>
+          <span class="pill">RAG Systems</span>
+          <span class="pill">Vibe Coding</span>
+          <span class="pill">AI Ethics</span>
+          <span class="pill">ChatGPT</span>
+          <span class="pill">Claude</span>
+          <span class="pill">Gemini</span>
+          <span class="pill">No-Code Agents</span>
+          <span class="pill">Microsoft Copilot</span>
+          <span class="pill">Copilot Studio</span>
+          <span class="pill">AI Strategy</span>
+          <span class="pill">Prompt Engineering</span>
+          <span class="pill">LangSmith</span>
+          <span class="pill">AI Security</span>
+          <span class="pill">ServiceNow AI</span>
+          <span class="pill">n8n</span>
+          <span class="pill">Zapier AI</span>
+          <span class="pill">Decision Intelligence</span>
+        </div>
+      </div>
+      <div class="rev rd2">
+        <div class="stag">Certifications &amp; Credentials</div>
+        <div class="cert-row" style="margin-top:.9rem">
+          <div class="cert-card">
+            <div class="cert-ic">🏆</div>
+            <div class="cert-txt">CTO Certified<br/>IIT Delhi</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-ic">🎓</div>
+            <div class="cert-txt">PhD<br/>Doctoral Degree</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-ic">💼</div>
+            <div class="cert-txt">14 Yrs<br/>Blended Experience</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="si">
+    <div class="stag rev">Signature Programs</div>
+    <h2 class="stitle rev">Transformative Learning<br/><em>For Every Level</em></h2>
+    <p class="ssub rev">Three distinct programme tracks — each meticulously designed, practically delivered, and immediately applicable.</p>
+    <div class="prog-g">
+      <div class="prog-c rev">
+        <div class="prog-n">01</div><div class="prog-em">🤖</div>
+        <div class="prog-aud">Developers & Tech Professionals</div>
+        <h3 class="prog-t">AI Engineering Masterclass</h3>
+        <p class="prog-d">Deep-dive into the LangChain ecosystem — from foundations to production-grade AI systems with complete code, labs, and real projects.</p>
+        <div class="prog-ls">
+          <div class="prog-l">LangChain, LangGraph & LangFlow — Complete Coverage</div>
+          <div class="prog-l">20+ RAG Architectures with Working Code</div>
+          <div class="prog-l">Agentic AI: Building Autonomous Agents</div>
+          <div class="prog-l">Microsoft Copilot Studio Integration</div>
+          <div class="prog-l">Vibe Coding with AI-Assisted Development</div>
+          <div class="prog-l">LLM APIs: OpenAI, Claude, Gemini</div>
+          <div class="prog-l">Production Deployment & MLOps</div>
+        </div>
+      </div>
+      <div class="prog-c rev rd2">
+        <div class="prog-n">02</div><div class="prog-em">👔</div>
+        <div class="prog-aud">Senior Management & Executives</div>
+        <h3 class="prog-t">AI for Leaders</h3>
+        <p class="prog-d">Non-technical, outcome-focused AI training for senior professionals. No code, just clarity — on tools, strategy, ethics, and competitive advantage.</p>
+        <div class="prog-ls">
+          <div class="prog-l">Agentic AI — Your Digital Chief of Staff</div>
+          <div class="prog-l">No-Code Agents: Zapier, Make, n8n, Copilot Studio</div>
+          <div class="prog-l">Microsoft Copilot Studio — Enterprise Agent Builder</div>
+          <div class="prog-l">AI for Decision-Making & Intelligence</div>
+          <div class="prog-l">AI Ethics, Governance & Security</div>
+          <div class="prog-l">ChatGPT, Claude, Gemini & Microsoft Copilot</div>
+        </div>
+      </div>
+      <div class="prog-c rev rd4">
+        <div class="prog-n">03</div><div class="prog-em">🎓</div>
+        <div class="prog-aud">Students & Emerging Professionals</div>
+        <h3 class="prog-t">Future Skills Accelerator</h3>
+        <p class="prog-d">Future-proof yourself in the age of AI. Practical skills, portfolio projects, and the mindset to thrive in an AI-augmented career.</p>
+        <div class="prog-ls">
+          <div class="prog-l">AI Foundations: Understanding the Revolution</div>
+          <div class="prog-l">Prompt Engineering & AI Communication</div>
+          <div class="prog-l">Building Real Projects with AI Tools</div>
+          <div class="prog-l">Career Strategy in the AI Economy</div>
+          <div class="prog-l">No-Code AI — Build Without Writing Code</div>
+          <div class="prog-l">Portfolio Building & Industry Readiness</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section id="topics">
+  <div class="si">
+    <div class="stag rev">Training Topics</div>
+    <h2 class="stitle rev">12 Deep Domains of <em>AI Expertise</em></h2>
+    <div class="top-g rev rd1">
+      <div class="top-c"><span class="top-em">🧠</span><div class="top-n">Generative AI</div><div class="top-d">LLMs, ChatGPT, Claude, Gemini — concepts to daily use</div></div>
+      <div class="top-c"><span class="top-em">🕸️</span><div class="top-n">Agentic AI</div><div class="top-d">Autonomous agents, Microsoft Copilot Studio, multi-agent systems</div></div>
+      <div class="top-c"><span class="top-em">🔗</span><div class="top-n">LangChain & LCEL</div><div class="top-d">Complete LangChain framework, chains, memory, expression language</div></div>
+      <div class="top-c"><span class="top-em">🗺️</span><div class="top-n">LangGraph</div><div class="top-d">Stateful graphs, human-in-loop, multi-agent orchestration</div></div>
+      <div class="top-c"><span class="top-em">🎨</span><div class="top-n">LangFlow</div><div class="top-d">Visual no-code AI pipeline builder — zero code required</div></div>
+      <div class="top-c"><span class="top-em">📚</span><div class="top-n">RAG Systems</div><div class="top-d">13+ RAG architectures from Naive to Agentic RAG</div></div>
+      <div class="top-c"><span class="top-em">⚡</span><div class="top-n">No-Code Agents</div><div class="top-d">Copilot Studio, Zapier, Make, n8n — agents without code</div></div>
+      <div class="top-c"><span class="top-em">💻</span><div class="top-n">Vibe Coding</div><div class="top-d">AI-assisted development with Cursor, Copilot, Claude Code</div></div>
+      <div class="top-c"><span class="top-em">⚖️</span><div class="top-n">AI Ethics</div><div class="top-d">Responsible AI, bias, transparency, organisational policy</div></div>
+      <div class="top-c"><span class="top-em">🔒</span><div class="top-n">AI Security</div><div class="top-d">Data protection, threat landscape, security frameworks</div></div>
+      <div class="top-c"><span class="top-em">📊</span><div class="top-n">AI for Decisions</div><div class="top-d">Strategic intelligence, scenario modelling, dashboards</div></div>
+      <div class="top-c"><span class="top-em">🚀</span><div class="top-n">AI Strategy</div><div class="top-d">Organisational adoption, governance, transformation roadmaps</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section id="audience">
+  <div class="si">
+    <div class="stag rev">Who I Train</div>
+    <h2 class="stitle rev">Two Worlds. <em>One Expertise.</em></h2>
+    <p class="ssub rev">Equally at home in a boardroom and a classroom — delivering world-class training at both ends of the professional spectrum.</p>
+    <div class="aud-sp">
+      <div class="aud-p rev">
+        <div class="aud-lbl">Corporate Track</div>
+        <h3 class="aud-t">Senior Professionals &amp; Executives</h3>
+        <p class="aud-desc">For leaders who need to harness AI strategically — without getting lost in technical complexity. Outcome-focused, boardroom-ready.</p>
+        <div class="aud-ls">
+          <div class="aud-i">CEOs, MDs & Board Members</div>
+          <div class="aud-i">Senior VPs & Directors</div>
+          <div class="aud-i">HR & L&D Leaders</div>
+          <div class="aud-i">Operations & Strategy Teams</div>
+          <div class="aud-i">Mid-Level Managers</div>
+          <div class="aud-i">Corporate Innovation Teams</div>
+        </div>
+      </div>
+      <div class="aud-p rev rd2">
+        <div class="aud-lbl">Academic Track</div>
+        <h3 class="aud-t">Students &amp; Emerging Talent</h3>
+        <p class="aud-desc">For students and early-career professionals who want to be genuinely AI-ready — with real projects, practical skills, and career advantage from day one.</p>
+        <div class="aud-ls">
+          <div class="aud-i">MBA & Management Students</div>
+          <div class="aud-i">Engineering & IT Students</div>
+          <div class="aud-i">BBA & Commerce Students</div>
+          <div class="aud-i">Early-Career Professionals</div>
+          <div class="aud-i">Faculty & Educators</div>
+          <div class="aud-i">Entrepreneurs & Startups</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section id="materials">
+  <div class="si">
+    <div class="stag rev">Training Materials</div>
+    <h2 class="stitle rev">Encyclopaedic Resources <em>Built from Scratch</em></h2>
+    <p class="ssub rev">Every training material is an original, comprehensive reference — developed personally, updated continuously, designed to serve as permanent learning companions.</p>
+    <div class="mat-g">
+      <div class="mat-c gc rev"><div class="mat-tp">Complete Encyclopedia · Technical</div><h3 class="mat-t">AI Mastery Encyclopedia</h3><p class="mat-d">13+ RAG architectures, all major AI coding tools, agent frameworks, browser automation, ServiceNow integration — the definitive practitioner reference.</p><span class="mat-tag">LangChain · Agents · RAG · Vibe Coding</span></div>
+      <div class="mat-c gc rev rd2"><div class="mat-tp">Theory + Practical · Developer</div><h3 class="mat-t">LangChain · LangGraph · LangFlow</h3><p class="mat-d">Zero-to-production with complete theory before every practical. Every concept explained, every pattern coded. The only reference a developer needs.</p><span class="mat-tag">LangChain · LangGraph · LangFlow</span></div>
+      <div class="mat-c gc rev rd4"><div class="mat-tp">Executive Training · Non-Technical</div><h3 class="mat-t">AI For Leaders</h3><p class="mat-d">The complete executive AI training programme — no jargon, no code, just clarity. Tools, agents, ethics, security, and a 30-day roadmap.</p><span class="mat-tag">Strategy · Ethics · Security · Agents</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="phil-i rev">
+    <div class="stag" style="justify-content:center;margin-bottom:2rem">Training Philosophy</div>
+    <div class="phil-q">"AI will not replace people. But people who <em>understand and use AI</em> will replace those who don't. My job is to make sure everyone in the room belongs to the <em>first group</em> — regardless of their background."</div>
+    <div class="phil-a rev rd2">— Dr. Priyanka Soni</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="si">
+    <div class="con-g">
+      <div class="rev">
+        <div class="stag">Get in Touch</div>
+        <h2 class="stitle">Let's Build Something <em>Extraordinary</em></h2>
+        <div class="div"></div>
+        <p style="font-size:.94rem;color:var(--text-dim);line-height:1.85;margin-bottom:2rem">Whether you are planning a corporate AI workshop, a student bootcamp, or a keynote on the future of work — let's talk about making it exceptional.</p>
+        <div class="con-info">
+          <div class="con-d gc rev rd1"><div class="con-d-ic">📍</div><div><h4>Location</h4><p>India — Available for in-person & virtual programmes globally</p></div></div>
+          <div class="con-d gc rev rd2"><div class="con-d-ic">📧</div><div><h4>Email</h4><p><a href="javascript:void(0)" onclick="navigator.clipboard&&navigator.clipboard.writeText('soni12.npriyanka@gmail.com')" style="color:var(--cyan);text-decoration:none">soni12.npriyanka&#64;gmail.com</a></p></div></div>
+          <div class="con-d gc rev rd3"><div class="con-d-ic">📱</div><div><h4>Phone</h4><p><a href="tel:+919413905491" style="color:var(--cyan);text-decoration:none">+91 94139 05491</a></p></div></div>
+        </div>
+        <div class="soc-r">
+          <a href="https://linkedin.com/in/dr-priyanka-soni-1989951a9" target="_blank" rel="noopener" class="soc-b">🔗 LinkedIn</a>
+          <a href="https://github.com/drpriyankasoni" target="_blank" rel="noopener" class="soc-b">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="rev rd2">
+        <form id="contact-form" class="con-form" onsubmit="handleForm(event)">
+          <input type="hidden" name="botcheck" value="" style="display:none"/>
+          <!-- Formspree hidden config -->
+          <input type="hidden" name="_subject" value="New Training Enquiry — Dr. Priyanka Soni Website"/>
+          <input type="hidden" name="_replyto" value="soni12.npriyanka@gmail.com"/>
+          <input type="hidden" name="_next" value=""/>
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"/>
+          <div class="fg"><label class="fl">Your Name</label><input type="text" name="from_name" class="fi" placeholder="Full name" required/></div>
+          <div class="fg"><label class="fl">Email Address</label><input type="email" name="reply_to" class="fi" placeholder="your@email.com" required/></div>
+          <div class="fg"><label class="fl">Organisation</label><input type="text" name="organisation" class="fi" placeholder="Company / Institution"/></div>
+          <div class="fg"><label class="fl">Programme Interest</label>
+            <select name="programme" class="fi"><option value="">Select a programme...</option>
+              <option>AI Engineering Masterclass (Technical)</option>
+              <option>AI for Leaders (Executive)</option>
+              <option>Future Skills Accelerator (Students)</option>
+              <option>Custom Corporate Workshop</option>
+              <option>Keynote / Conference Session</option>
+            </select>
+          </div>
+          <div class="fg"><label class="fl">Message</label><textarea name="message" class="fi" placeholder="Tell me about your training needs, team size, timeline..."></textarea></div>
+          <div id="form-msg" style="display:none;padding:.8rem 1rem;margin-bottom:.8rem;font-size:.85rem;border-radius:2px;"></div>
+          <button type="submit" id="form-submit-btn" style="background:linear-gradient(135deg,rgba(0,160,200,0.9),rgba(0,80,160,0.9));color:#fff;padding:1rem 2rem;border:none;font-family:var(--font-b);font-size:.85rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;cursor:none;width:100%;transition:all .3s;box-shadow:0 4px 20px rgba(0,212,255,0.25);">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fc">© 2025 Dr. Priyanka Soni · AI for Leaders Training Academy · All rights reserved</div>
+  <div class="flogo">Dr. Priyanka Soni</div>
+</footer>
+</div><!-- /page -->
+
+
+
+function toggleMenu() {
+  var menu = document.getElementById('mob-menu');
+  menu.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+// Close mobile menu on any anchor nav click
+document.querySelectorAll('.mob-menu a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function() {
+    var menu = document.getElementById('mob-menu');
+    menu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  SAFE GRADIENT HELPERS — prevents ALL NaN/negative/infinite errors
+// ══════════════════════════════════════════════════════════════
+function safeR(ctx, x, y, r) {
+  // Safe radial gradient with inner radius 0, outer radius r
+  x = (isFinite(x) ? x : 0);
+  y = (isFinite(y) ? y : 0);
+  r = (isFinite(r) && r > 0) ? r : 1;
+  return ctx.createRadialGradient(x, y, 0, x, y, r);
+}
+function safeL(ctx, x0, y0, x1, y1) {
+  // Safe linear gradient — all coords must be finite
+  x0 = isFinite(x0) ? x0 : 0;
+  y0 = isFinite(y0) ? y0 : 0;
+  x1 = isFinite(x1) ? x1 : 0;
+  y1 = isFinite(y1) ? y1 : (y0 + 1);
+  // Prevent zero-length gradient (same start and end)
+  if (x0 === x1 && y0 === y1) y1 = y0 + 1;
+  return ctx.createLinearGradient(x0, y0, x1, y1);
+}
+function safeNum(v, fallback) {
+  return (isFinite(v) && v > 0) ? v : fallback;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  CURSOR
+// ══════════════════════════════════════════════════════════════
+const CUR   = document.getElementById('cur');
+const CUR_R = document.getElementById('cur-r');
+let mx=0, my=0, rx=0, ry=0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  CUR.style.left = mx + 'px';
+  CUR.style.top  = my + 'px';
+});
+(function animR() {
+  rx += (mx - rx) * 0.11;
+  ry += (my - ry) * 0.11;
+  CUR_R.style.left = rx + 'px';
+  CUR_R.style.top  = ry + 'px';
+  requestAnimationFrame(animR);
+})();
+document.querySelectorAll('a,button,.prog-c,.top-c,.mat-c,.pill,.ncta').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('hov'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('hov'));
+});
+
+// ══════════════════════════════════════════════════════════════
+//  NAV SCROLL
+// ══════════════════════════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('on', window.scrollY > 60);
+});
+
+// ══════════════════════════════════════════════════════════════
+//  ALL CANVAS ANIMATIONS — wrapped in window.onload so dimensions
+//  are guaranteed non-zero before any canvas call runs
+// ══════════════════════════════════════════════════════════════
+window.addEventListener('load', function() {
+
+  // ─────────────────────────────────────────────────────────────
+  //  NEURAL NETWORK — calm, slow-moving nodes with clean edges
+  //  NO glitter. NO sparkle. NO glow orbs.
+  //  Just neurons as small dots connected by thin lines, drifting slowly.
+  // ─────────────────────────────────────────────────────────────
+  (function neuralNet() {
+    var cv  = document.getElementById('c-neural');
+    if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var W = 1, H = 1;
+
+    function resize() {
+      W = cv.width  = window.innerWidth  || 1;
+      H = cv.height = window.innerHeight || 1;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    // ── Node: just a small dot, very slow drift ──
+    function Node() {
+      this.x  = Math.random() * W;
+      this.y  = Math.random() * H;
+      // VERY SLOW velocity — max 0.12 px per frame
+      this.vx = (Math.random() - 0.5) * 0.12;
+      this.vy = (Math.random() - 0.5) * 0.12;
+      this.r  = Math.random() * 1.8 + 1.2;   // 1.2 – 3px dot radius
+      // Gentle pulse for alpha only
+      this.phase = Math.random() * Math.PI * 2;
+      this.phSpd = Math.random() * 0.008 + 0.003;
+      // Occasionally a node briefly brightens (fires)
+      this.fireTimer = Math.floor(Math.random() * 400);
+      this.fireDelay = 300 + Math.floor(Math.random() * 500);
+      this.lit = false;
+    }
+    Node.prototype.update = function() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.phase += this.phSpd;
+      // Soft bounce off edges
+      if (this.x < 0)   { this.x = 0;  this.vx =  Math.abs(this.vx); }
+      if (this.x > W)   { this.x = W;  this.vx = -Math.abs(this.vx); }
+      if (this.y < 0)   { this.y = 0;  this.vy =  Math.abs(this.vy); }
+      if (this.y > H)   { this.y = H;  this.vy = -Math.abs(this.vy); }
+      // Fire cycle
+      this.fireTimer++;
+      if (this.fireTimer >= this.fireDelay) {
+        this.lit = true;
+        this.fireTimer = 0;
+        this.fireDelay = 300 + Math.floor(Math.random() * 500);
+      }
+      if (this.lit && this.fireTimer > 40) {
+        this.lit = false;
+      }
+    };
+    Node.prototype.draw = function() {
+      var base  = 0.35 + 0.2 * Math.sin(this.phase);
+      var alpha = this.lit ? Math.min(1, base + 0.5) : base;
+      var r     = this.lit ? this.r * 1.4 : this.r;
+      r = Math.max(0.5, r);
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = this.lit
+        ? ('rgba(120,220,255,' + alpha + ')')
+        : ('rgba(60,160,220,'  + alpha + ')');
+      ctx.fill();
+    };
+
+    // ── Signal pulse that travels along an edge ──
+    function Pulse(n1, n2) {
+      this.n1    = n1;
+      this.n2    = n2;
+      this.t     = 0;
+      this.speed = 0.006 + Math.random() * 0.006;   // very slow travel
+      this.alive = true;
+    }
+    Pulse.prototype.update = function() {
+      this.t += this.speed;
+      if (this.t >= 1) this.alive = false;
+    };
+    Pulse.prototype.draw = function() {
+      var px = this.n1.x + (this.n2.x - this.n1.x) * this.t;
+      var py = this.n1.y + (this.n2.y - this.n1.y) * this.t;
+      if (!isFinite(px) || !isFinite(py)) return;
+      // Just a small bright dot travelling along the wire
+      ctx.beginPath();
+      ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(180,240,255,0.85)';
+      ctx.fill();
+    };
+
+    // Create nodes
+    var nodes  = [];
+    var NCOUNT = 90;
+    for (var k = 0; k < NCOUNT; k++) nodes.push(new Node());
+    var pulses = [];
+
+    // ── Max connection distance (px) ──
+    var MAX_DIST = 160;
+
+    function loop() {
+      if (W < 2 || H < 2) { requestAnimationFrame(loop); return; }
+      ctx.clearRect(0, 0, W, H);
+
+      // Draw edges first (behind nodes)
+      for (var i = 0; i < nodes.length; i++) {
+        for (var j = i + 1; j < nodes.length; j++) {
+          var dx = nodes[i].x - nodes[j].x;
+          var dy = nodes[i].y - nodes[j].y;
+          var d  = Math.sqrt(dx * dx + dy * dy);
+          if (!isFinite(d) || d >= MAX_DIST) continue;
+          // Edge alpha: stronger when closer
+          var ea = (1 - d / MAX_DIST) * 0.22;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.strokeStyle = 'rgba(50,140,210,' + ea + ')';
+          ctx.lineWidth   = 0.5;
+          ctx.stroke();
+          // Occasionally spawn a pulse when a lit node fires
+          if (nodes[i].lit && nodes[i].fireTimer === 1 && Math.random() < 0.3) {
+            pulses.push(new Pulse(nodes[i], nodes[j]));
+          }
+        }
+      }
+
+      // Update + draw nodes
+      for (var i = 0; i < nodes.length; i++) {
+        nodes[i].update();
+        nodes[i].draw();
+      }
+
+      // Update + draw pulses
+      var alive = [];
+      for (var p = 0; p < pulses.length; p++) {
+        pulses[p].update();
+        if (pulses[p].alive) { pulses[p].draw(); alive.push(pulses[p]); }
+      }
+      pulses = alive;
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+  })(); // end neuralNet
+
+
+  // ─────────────────────────────────────────────────────────────
+  //  HERO CARD — miniature neural network inside profile card
+  // ─────────────────────────────────────────────────────────────
+  (function heroCard() {
+    var cv = document.getElementById('c-avatar');
+    if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var fr  = cv.parentElement;
+    var T   = 0;
+
+    // ── Resize ──────────────────────────────────────────────────
+    function resize() {
+      cv.width  = fr.offsetWidth  || 340;
+      cv.height = fr.offsetHeight || 460;
+      buildScene();
+    }
+
+    // ── Scene data ───────────────────────────────────────────────
+    var nodes = [], orbits = [], sparks = [], dataStreams = [], labels = [];
+
+    function buildScene() {
+      var W = cv.width, H = cv.height;
+      var cx = W / 2, cy = H * 0.42;
+
+      // ── Brain hub nodes (fixed positions forming brain shape) ──
+      nodes = [];
+      var brainPts = [
+        // left hemisphere
+        [cx-0.18*W, cy-0.12*H],[cx-0.22*W, cy-0.06*H],[cx-0.20*W, cy+0.02*H],
+        [cx-0.14*W, cy-0.18*H],[cx-0.10*W, cy-0.22*H],[cx-0.06*W, cy-0.24*H],
+        [cx-0.16*W, cy+0.08*H],[cx-0.10*W, cy+0.12*H],
+        // right hemisphere
+        [cx+0.18*W, cy-0.12*H],[cx+0.22*W, cy-0.06*H],[cx+0.20*W, cy+0.02*H],
+        [cx+0.14*W, cy-0.18*H],[cx+0.10*W, cy-0.22*H],[cx+0.06*W, cy-0.24*H],
+        [cx+0.16*W, cy+0.08*H],[cx+0.10*W, cy+0.12*H],
+        // center top
+        [cx, cy-0.26*H],[cx-0.04*W, cy-0.20*H],[cx+0.04*W, cy-0.20*H],
+        [cx, cy-0.10*H],[cx-0.06*W, cy],[cx+0.06*W, cy],
+        // mid connectors
+        [cx-0.12*W, cy-0.04*H],[cx+0.12*W, cy-0.04*H],
+        [cx, cy+0.06*H],[cx-0.08*W, cy+0.14*H],[cx+0.08*W, cy+0.14*H],
+      ];
+      for (var i = 0; i < brainPts.length; i++) {
+        nodes.push({
+          bx: brainPts[i][0], by: brainPts[i][1],   // base position
+          x:  brainPts[i][0], y:  brainPts[i][1],   // current (with drift)
+          ox: (Math.random()-0.5)*8, oy: (Math.random()-0.5)*8,  // drift amplitude
+          ph: Math.random()*Math.PI*2,
+          ps: 0.008 + Math.random()*0.012,
+          r:  2 + Math.random()*2.5,
+          lit: false, litTimer: 0,
+          litDelay: 60 + Math.floor(Math.random()*300)
+        });
+      }
+
+      // ── Orbiting data-planet nodes ─────────────────────────────
+      orbits = [
+        { angle:0,    speed:0.006, radius:W*0.38, size:6, color:'0,220,255', label:'GEN AI'    },
+        { angle:2.1,  speed:0.005, radius:W*0.38, size:5, color:'120,80,255',label:'AGENTS'    },
+        { angle:4.2,  speed:0.007, radius:W*0.38, size:5, color:'0,255,180', label:'RAG'       },
+        { angle:1.0,  speed:0.004, radius:W*0.30, size:4, color:'255,180,0', label:'LangGraph' },
+        { angle:3.5,  speed:0.006, radius:W*0.30, size:4, color:'0,200,255', label:'LLM'       },
+        { angle:5.5,  speed:0.005, radius:W*0.30, size:4, color:'200,100,255',label:'Claude'   },
+      ];
+
+      // ── Floating keyword labels ────────────────────────────────
+      var kws = ['Generative AI','Agentic AI','LangChain','LangGraph','Copilot Studio','No-Code','Future Skills','RAG','LLM','Ethics'];
+      labels = kws.map(function(kw, i) {
+        return {
+          text: kw,
+          x: W*0.08 + Math.random()*W*0.84,
+          y: H*0.08 + Math.random()*H*0.80,
+          vx: (Math.random()-0.5)*0.12,
+          vy: (Math.random()-0.5)*0.12,
+          alpha: 0.12 + Math.random()*0.18,
+          size: 7 + Math.random()*4
+        };
+      });
+
+      // ── Data stream lines (circuit traces) ─────────────────────
+      dataStreams = [];
+      for (var s = 0; s < 8; s++) {
+        dataStreams.push({
+          x1: Math.random()*W, y1: Math.random()*H,
+          x2: Math.random()*W, y2: Math.random()*H,
+          t: Math.random(), speed: 0.004+Math.random()*0.006,
+          alpha: 0.06 + Math.random()*0.08
+        });
+      }
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    // ── Spark (signal pulse) ──────────────────────────────────────
+    function spawnSpark(n1, n2) {
+      sparks.push({ x1:n1.x,y1:n1.y, x2:n2.x,y2:n2.y, t:0, speed:0.018+Math.random()*0.012 });
+    }
+
+    // ── Main draw ─────────────────────────────────────────────────
+    function draw() {
+      var W = cv.width, H = cv.height;
+      if (W < 2 || H < 2) { T += 0.016; requestAnimationFrame(draw); return; }
+
+      var cx = W/2, cy = H*0.42;
+
+      ctx.clearRect(0,0,W,H);
+
+      // ── BG gradient ───────────────────────────────────────────
+      var bg = safeL(ctx,0,0,W,H);
+      bg.addColorStop(0,'#030a22'); bg.addColorStop(0.5,'#060f38'); bg.addColorStop(1,'#040820');
+      ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+
+      // ── Radial glow at brain center ───────────────────────────
+      var glow = safeR(ctx,cx,cy,W*0.45);
+      glow.addColorStop(0,'rgba(0,120,255,0.12)');
+      glow.addColorStop(0.5,'rgba(0,60,180,0.06)');
+      glow.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=glow; ctx.fillRect(0,0,W,H);
+
+      // ── Floating labels (background) ─────────────────────────
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      for (var li=0; li<labels.length; li++) {
+        var lb=labels[li];
+        lb.x+=lb.vx; lb.y+=lb.vy;
+        if(lb.x<W*0.05||lb.x>W*0.95) lb.vx*=-1;
+        if(lb.y<H*0.04||lb.y>H*0.95) lb.vy*=-1;
+        ctx.font='300 '+lb.size+'px "JetBrains Mono",monospace';
+        ctx.fillStyle='rgba(0,200,255,'+lb.alpha+')';
+        ctx.fillText(lb.text, lb.x, lb.y);
+      }
+
+      // ── Data stream circuit lines ─────────────────────────────
+      for (var si=0; si<dataStreams.length; si++) {
+        var ds=dataStreams[si];
+        ds.t += ds.speed; if(ds.t>1) ds.t=0;
+        ctx.beginPath(); ctx.moveTo(ds.x1,ds.y1); ctx.lineTo(ds.x2,ds.y2);
+        ctx.strokeStyle='rgba(0,180,255,'+ds.alpha+')';
+        ctx.lineWidth=0.4; ctx.stroke();
+        // Moving dot on stream
+        var px=ds.x1+(ds.x2-ds.x1)*ds.t, py=ds.y1+(ds.y2-ds.y1)*ds.t;
+        ctx.beginPath(); ctx.arc(px,py,1.5,0,Math.PI*2);
+        ctx.fillStyle='rgba(100,230,255,0.7)'; ctx.fill();
+      }
+
+      // ── Brain hemisphere outline ──────────────────────────────
+      // Left lobe
+      ctx.beginPath();
+      ctx.ellipse(cx-W*0.13, cy-H*0.06, W*0.13, H*0.22, -0.15, 0, Math.PI*2);
+      ctx.strokeStyle='rgba(0,180,255,0.08)'; ctx.lineWidth=1; ctx.stroke();
+      // Right lobe
+      ctx.beginPath();
+      ctx.ellipse(cx+W*0.13, cy-H*0.06, W*0.13, H*0.22, 0.15, 0, Math.PI*2);
+      ctx.strokeStyle='rgba(0,180,255,0.08)'; ctx.lineWidth=1; ctx.stroke();
+      // Center sulcus
+      ctx.beginPath(); ctx.moveTo(cx, cy-H*0.28); ctx.lineTo(cx, cy+H*0.10);
+      ctx.strokeStyle='rgba(0,160,255,0.06)'; ctx.lineWidth=0.8; ctx.stroke();
+
+      // ── Neural edges between brain nodes ─────────────────────
+      for (var i=0; i<nodes.length; i++) {
+        for (var j=i+1; j<nodes.length; j++) {
+          var dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y;
+          var d=Math.sqrt(dx*dx+dy*dy);
+          if(!isFinite(d)||d>W*0.30) continue;
+          var ea=(1-d/(W*0.30))*0.25;
+          // brighter if either node is lit
+          if(nodes[i].lit||nodes[j].lit) ea=Math.min(0.7,ea*4);
+          ctx.beginPath(); ctx.moveTo(nodes[i].x,nodes[i].y); ctx.lineTo(nodes[j].x,nodes[j].y);
+          var r_=nodes[i].lit||nodes[j].lit?'120,220,255':'40,160,220';
+          ctx.strokeStyle='rgba('+r_+','+ea+')';
+          ctx.lineWidth=(nodes[i].lit||nodes[j].lit)?0.9:0.45;
+          ctx.stroke();
+          // spawn spark from lit nodes
+          if((nodes[i].lit&&nodes[i].litTimer===1||nodes[j].lit&&nodes[j].litTimer===1)&&Math.random()<0.3){
+            spawnSpark(nodes[i],nodes[j]);
+          }
+        }
+      }
+
+      // ── Update + draw brain nodes ─────────────────────────────
+      for (var i=0; i<nodes.length; i++) {
+        var n=nodes[i];
+        n.ph+=n.ps;
+        n.x=n.bx+Math.sin(n.ph)*n.ox;
+        n.y=n.by+Math.cos(n.ph*0.7)*n.oy;
+        n.litTimer++;
+        if(n.litTimer>n.litDelay){n.lit=true;n.litTimer=0;n.litDelay=80+Math.floor(Math.random()*250);}
+        if(n.lit&&n.litTimer>30){n.lit=false;}
+        var nr=n.lit?n.r*2.2:n.r;
+        var na=n.lit?0.95:0.45+0.3*Math.sin(n.ph);
+        // glow ring for lit nodes
+        if(n.lit){
+          var ng=safeR(ctx,n.x,n.y,nr*3.5);
+          ng.addColorStop(0,'rgba(0,240,200,0.35)');
+          ng.addColorStop(1,'rgba(0,240,200,0)');
+          ctx.beginPath(); ctx.arc(n.x,n.y,nr*3.5,0,Math.PI*2);
+          ctx.fillStyle=ng; ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(n.x,n.y,Math.max(0.5,nr),0,Math.PI*2);
+        ctx.fillStyle=n.lit?'rgba(0,255,200,'+na+')':'rgba(60,180,255,'+na+')';
+        ctx.fill();
+      }
+
+      // ── Spark pulses along edges ──────────────────────────────
+      var alive=[];
+      for(var si=0;si<sparks.length;si++){
+        var sp=sparks[si]; sp.t+=sp.speed;
+        if(sp.t>=1) continue;
+        alive.push(sp);
+        var px=sp.x1+(sp.x2-sp.x1)*sp.t, py=sp.y1+(sp.y2-sp.y1)*sp.t;
+        if(!isFinite(px)||!isFinite(py)) continue;
+        var sg2=safeR(ctx,px,py,5);
+        sg2.addColorStop(0,'rgba(180,255,220,0.9)'); sg2.addColorStop(1,'rgba(0,255,200,0)');
+        ctx.beginPath(); ctx.arc(px,py,5,0,Math.PI*2); ctx.fillStyle=sg2; ctx.fill();
+        ctx.beginPath(); ctx.arc(px,py,1.8,0,Math.PI*2); ctx.fillStyle='rgba(255,255,255,0.95)'; ctx.fill();
+      }
+      sparks=alive;
+
+      // ── Orbiting planet nodes ─────────────────────────────────
+      for(var oi=0;oi<orbits.length;oi++){
+        var orb=orbits[oi];
+        orb.angle+=orb.speed;
+        var ox_=cx+Math.cos(orb.angle)*orb.radius;
+        var oy_=cy+Math.sin(orb.angle)*orb.radius*0.55; // elliptical orbit
+        if(!isFinite(ox_)||!isFinite(oy_)) continue;
+        // orbit trail
+        ctx.beginPath(); ctx.ellipse(cx,cy,orb.radius,orb.radius*0.55,0,0,Math.PI*2);
+        ctx.strokeStyle='rgba('+orb.color+',0.06)'; ctx.lineWidth=0.5; ctx.stroke();
+        // connector line to nearest brain node
+        var nearest=nodes[0], nearD=99999;
+        for(var ni=0;ni<nodes.length;ni++){
+          var ddx=nodes[ni].x-ox_, ddy=nodes[ni].y-oy_;
+          var dd=Math.sqrt(ddx*ddx+ddy*ddy);
+          if(dd<nearD){nearD=dd;nearest=nodes[ni];}
+        }
+        ctx.beginPath(); ctx.moveTo(ox_,oy_); ctx.lineTo(nearest.x,nearest.y);
+        ctx.strokeStyle='rgba('+orb.color+',0.15)'; ctx.lineWidth=0.5; ctx.stroke();
+        // glow
+        var og=safeR(ctx,ox_,oy_,orb.size*3);
+        og.addColorStop(0,'rgba('+orb.color+',0.4)'); og.addColorStop(1,'rgba('+orb.color+',0)');
+        ctx.beginPath(); ctx.arc(ox_,oy_,orb.size*3,0,Math.PI*2); ctx.fillStyle=og; ctx.fill();
+        // core dot
+        ctx.beginPath(); ctx.arc(ox_,oy_,orb.size,0,Math.PI*2);
+        ctx.fillStyle='rgba('+orb.color+',0.9)'; ctx.fill();
+        // label
+        ctx.font='bold '+Math.max(6,W*0.022)+'px "JetBrains Mono",monospace';
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillStyle='rgba('+orb.color+',0.85)';
+        ctx.fillText(orb.label, ox_, oy_-orb.size-7);
+      }
+
+      // ── Scan line ─────────────────────────────────────────────
+      var sy2=((T*55)%(H+60))-30;
+      if(isFinite(sy2)){
+        var slg=safeL(ctx,0,sy2,0,sy2+50);
+        slg.addColorStop(0,'rgba(0,200,255,0)');
+        slg.addColorStop(0.5,'rgba(0,200,255,0.05)');
+        slg.addColorStop(1,'rgba(0,200,255,0)');
+        ctx.fillStyle=slg; ctx.fillRect(0,Math.max(0,sy2),W,50);
+      }
+
+      // ── Corner circuit decorations ────────────────────────────
+      var pts=[[0,0,1,0,0,1],[W,0,-1,0,0,1],[0,H,1,0,0,-1],[W,H,-1,0,0,-1]];
+      for(var ci2=0;ci2<pts.length;ci2++){
+        var p=pts[ci2],px_=p[0],py_=p[1],sx=p[2],sy_=p[3],tx=p[4],ty_=p[5];
+        ctx.beginPath();
+        ctx.moveTo(px_+sx*30,py_);
+        ctx.lineTo(px_,py_);
+        ctx.lineTo(px_,py_+ty_*30);
+        ctx.strokeStyle='rgba(0,200,255,0.35)'; ctx.lineWidth=1; ctx.stroke();
+      }
+
+      // ── Name bar at bottom ────────────────────────────────────
+      var barY=H*0.86;
+      ctx.fillStyle='rgba(0,10,40,0.65)';
+      ctx.fillRect(0,barY,W,H-barY);
+      ctx.strokeStyle='rgba(0,200,255,0.2)'; ctx.lineWidth=0.5;
+      ctx.beginPath(); ctx.moveTo(0,barY); ctx.lineTo(W,barY); ctx.stroke();
+
+      ctx.font='500 '+Math.max(9,W*0.055)+'px "Playfair Display",serif';
+      ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='rgba(200,230,255,0.88)';
+      ctx.fillText('Dr. Priyanka Soni',W/2,H*0.895);
+      ctx.font='300 '+Math.max(6,W*0.030)+'px "JetBrains Mono",monospace';
+      ctx.fillStyle='rgba(0,210,255,0.60)';
+      ctx.fillText('AI · AGENTIC · FUTURE SKILLS',W/2,H*0.945);
+
+      T+=0.016;
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })(); // end heroCard
+
+}); // end window.onload
+
+
+// ══════════════════════════════════════════════════════════════
+//  SCROLL REVEAL
+// ══════════════════════════════════════════════════════════════
+(function() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.rev').forEach(el => obs.observe(el));
+})();
+
+// ══════════════════════════════════════════════════════════════
+//  COUNTER ANIMATIONS
+// ══════════════════════════════════════════════════════════════
+function animCount(el, target, dur) {
+  dur = dur || 2000;
+  let start = null;
+  function step(ts) {
+    if (!start) start = ts;
+    const p    = Math.min((ts - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const v    = Math.floor(ease * target);
+    el.textContent = v >= 1000 ? v.toLocaleString() : String(v);
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = target >= 1000 ? target.toLocaleString() : String(target);
+  }
+  requestAnimationFrame(step);
+}
+
+// Hero stats (fire after 1.1s)
+setTimeout(function() {
+  document.querySelectorAll('.snum').forEach(function(el) {
+    const t = parseInt(el.getAttribute('data-t'), 10) || 0;
+    let s = 0;
+    const interval = setInterval(function() {
+      s += Math.ceil(t / 55);
+      if (s >= t) {
+        el.textContent = t + (t >= 100 ? '+' : '');
+        clearInterval(interval);
+      } else {
+        el.textContent = String(s);
+      }
+    }, 28);
+  });
+}, 1100);
+
+// Impact counters on scroll
+(function() {
+  const obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.cnt').forEach(function(el) {
+          animCount(el, parseInt(el.getAttribute('data-t'), 10) || 0);
+        });
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.imp-i').forEach(function(el) { obs.observe(el); });
+})();
+
+// ══════════════════════════════════════════════════════════════
+//  TYPING ANIMATION
+// ══════════════════════════════════════════════════════════════
+(function() {
+  const el = document.getElementById('typing-tag');
+  if (!el) return;
+  const texts = [
+    'AI Trainer · Corporate Educator · Future Skills Leader',
+    'LangChain · LangGraph · LangFlow Expert',
+    'Agentic AI & No-Code Automation Specialist',
+    '14 Years · Academia + Corporate Experience',
+    'Empowering Leaders & Students with AI',
+  ];
+  let ti = 0, ci = 0, del = false, paused = false;
+  function type() {
+    if (paused) { setTimeout(type, 1800); paused = false; return; }
+    const txt = texts[ti];
+    if (!del) {
+      el.textContent = txt.slice(0, ci++);
+      if (ci > txt.length) { del = true; paused = true; setTimeout(type, 100); return; }
+      setTimeout(type, ci <= 1 ? 500 : 42);
+    } else {
+      el.textContent = txt.slice(0, --ci);
+      if (ci <= 0) { del = false; ti = (ti + 1) % texts.length; setTimeout(type, 300); return; }
+      setTimeout(type, 19);
+    }
+  }
+  setTimeout(type, 2000);
+})();
+
+// ══════════════════════════════════════════════════════════════
+//  MAGNETIC BUTTONS
+// ══════════════════════════════════════════════════════════════
+document.querySelectorAll('.bprimary,.bghost,.ncta').forEach(function(btn) {
+  btn.addEventListener('mousemove', function(e) {
+    const r = btn.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width  / 2) * 0.22;
+    const y = (e.clientY - r.top  - r.height / 2) * 0.22;
+    btn.style.transform = `translate(${x}px,${y}px)`;
+  });
+  btn.addEventListener('mouseleave', function() {
+    btn.style.transform  = '';
+    btn.style.transition = 'transform .5s cubic-bezier(0.22,1,0.36,1)';
+    setTimeout(function() { btn.style.transition = ''; }, 500);
+  });
+});
+
+// ══════════════════════════════════════════════════════════════
+//  PROGRAM CARD 3D TILT
+// ══════════════════════════════════════════════════════════════
+document.querySelectorAll('.prog-c').forEach(function(card) {
+  card.addEventListener('mousemove', function(e) {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width  - 0.5;
+    const y = (e.clientY - r.top)  / r.height - 0.5;
+    card.style.transform = `perspective(900px) rotateY(${x*7}deg) rotateX(${-y*5}deg) translateY(-6px) translateZ(8px)`;
+  });
+  card.addEventListener('mouseleave', function() {
+    card.style.transform  = '';
+    card.style.transition = 'transform .5s cubic-bezier(0.22,1,0.36,1)';
+    setTimeout(function() { card.style.transition = ''; }, 500);
+  });
+});
+
+// ══════════════════════════════════════════════════════════════
+//  SMOOTH ANCHOR SCROLL
+// ══════════════════════════════════════════════════════════════
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+
+// ══════════════════════════════════════════════════════════
+//  FORM HANDLER
+// ══════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════
+//  CONTACT FORM — Sends to soni12.npriyanka@gmail.com
+//  Uses Formspree (free, no account needed for basic use)
+// ══════════════════════════════════════════════════════════
+//  CONTACT FORM — Sends directly to soni12.npriyanka@gmail.com
+//  Uses Web3Forms (web3forms.com) — FREE, no server needed
+//  ACTIVATE IN 2 MINUTES:
+//  1. Go to https://web3forms.com
+//  2. Enter your email: soni12.npriyanka@gmail.com
+//  3. Click 'Create Access Key'
+//  4. Check your Gmail → click the confirmation link
+//  5. Copy the Access Key shown on screen
+//  6. Replace YOUR_ACCESS_KEY below with that key
+//  Done! Every form submission goes to your Gmail.
+// ══════════════════════════════════════════════════════════
+var W3F_KEY = 'YOUR_ACCESS_KEY'; // ← paste Web3Forms Access Key here
+
+function validateEmail(e) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+}
+
+function showMsg(content, type) {
+  var el = document.getElementById('form-msg');
+  el.innerHTML    = content;
+  el.style.display    = 'block';
+  el.style.padding    = '0.85rem 1.1rem';
+  el.style.lineHeight = '1.65';
+  el.style.fontSize   = '0.86rem';
+  var m = {
+    success:['rgba(0,150,70,0.14)','rgba(0,200,100,0.40)','rgba(120,255,160,0.95)'],
+    error:  ['rgba(200,40,40,0.14)','rgba(220,80,80,0.40)','rgba(255,130,130,0.95)'],
+    info:   ['rgba(0,100,200,0.14)','rgba(0,200,255,0.38)','rgba(130,215,255,0.95)']
+  };
+  var c = m[type] || m.info;
+  el.style.background = c[0];
+  el.style.border     = '1px solid ' + c[1];
+  el.style.color      = c[2];
+}
+
+function openMailto(name, email, org, prog, msg) {
+  // Pre-fills the visitor's own email client with all form data
+  var subject = encodeURIComponent('Training Enquiry from ' + name);
+  var body    = encodeURIComponent(
+    'Name: '         + name  + '\n' +
+    'Email: '        + email + '\n' +
+    'Organisation: ' + org   + '\n' +
+    'Programme: '    + prog  + '\n\n' +
+    'Message:\n'    + msg
+  );
+  window.location.href = 'mailto:soni12.npriyanka@gmail.com?subject=' + subject + '&body=' + body;
+  showMsg('\u{1F4E7} Your email app is opening with all details pre-filled. Just click Send!', 'info');
+}
+
+function handleForm(e) {
+  e.preventDefault();
+  var form = document.getElementById('contact-form');
+  var btn  = document.getElementById('form-submit-btn');
+
+  // Read values
+  var name  = form.querySelector('[name="from_name"]').value.trim();
+  var email = form.querySelector('[name="reply_to"]').value.trim();
+  var org   = form.querySelector('[name="organisation"]').value.trim() || 'Not specified';
+  var prog  = form.querySelector('[name="programme"]').value || 'Not specified';
+  var msg   = form.querySelector('[name="message"]').value.trim() || 'No message provided';
+
+  // Validate
+  if (!name) { showMsg('\u26A0 Please enter your full name.', 'error'); return; }
+  if (!email || !validateEmail(email)) { showMsg('\u26A0 Please enter a valid email address.', 'error'); return; }
+
+  // Loading state
+  btn.disabled    = true;
+  btn.textContent = 'Sending...';
+  btn.style.opacity = '0.7';
+  document.getElementById('form-msg').style.display = 'none';
+
+  if (W3F_KEY && W3F_KEY !== '9c3d66ae-cc3f-4b89-89f0-19366e554c97') {
+    // ── Submit via Web3Forms API ─────────────────────────────
+    fetch('https://api.web3forms.com/submit', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key:   W3F_KEY,
+        subject:      'New Training Enquiry from ' + name,
+        from_name:    name,
+        email:        email,
+        organisation: org,
+        programme:    prog,
+        message:      msg,
+        botcheck:     ''
+      })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      btn.disabled = false; btn.style.opacity = '1';
+      if (j.success) {
+        btn.textContent = 'Sent \u2713';
+        btn.style.background = 'linear-gradient(135deg,rgba(0,180,80,0.95),rgba(0,140,60,0.95))';
+        showMsg('\u2713 Thank you, ' + name + '! Dr. Priyanka will respond within 24\u201348 hours.', 'success');
+        form.reset();
+        setTimeout(function(){ btn.textContent='Send Message \u2192'; btn.style.background=''; }, 5000);
+      } else {
+        throw new Error(j.message || 'Submission failed');
+      }
+    })
+    .catch(function(err){
+      console.warn('Web3Forms error:', err);
+      btn.disabled = false; btn.textContent = 'Send Message \u2192'; btn.style.opacity = '1';
+      openMailto(name, email, org, prog, msg);
+    });
+  } else {
+    // ── Key not set yet: open visitor's email client directly ──
+    btn.disabled = false; btn.textContent = 'Send Message \u2192'; btn.style.opacity = '1';
+    openMailto(name, email, org, prog, msg);
+  }
+}
+
+</script>
+</body>
+</html>
